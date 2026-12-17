@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { flattenRequirements } from '@/lib/checklist';
 import { allRequirements, functionalRequirements, nonFunctionalRequirements, normalizeText } from './requirements';
@@ -45,12 +46,26 @@ describe('requirement corpus integrity (ids are persistence keys)', () => {
 });
 
 describe('hardcoded UI copy stays in sync with the data', () => {
-  it('has the 20 functional requirements announced as "RF 01 — RF 20"', () => {
-    expect(functionalRequirements.map((n) => n.code)).toEqual(Array.from({ length: 20 }, (_, i) => `RF ${i + 1}`));
+  const appSource = readFileSync(new URL('../App.tsx', import.meta.url), 'utf-8');
+
+  it('has the 25 functional requirements announced as "RF 01 — RF 25"', () => {
+    expect(functionalRequirements.map((n) => n.code)).toEqual(Array.from({ length: 25 }, (_, i) => `RF ${i + 1}`));
+    expect(appSource).toContain('RF 01 — RF 25');
+  });
+
+  it('names the new functional groups RF 21 — RF 25 as in the spec', () => {
+    expect(functionalRequirements.slice(20).map((n) => [n.id, n.title])).toEqual([
+      ['rf-21', 'Campanhas da Igreja Perseguida e Personas'],
+      ['rf-22', 'Conteúdos'],
+      ['rf-23', 'Área da Igreja Perseguida'],
+      ['rf-24', 'Página Inicial Administrável'],
+      ['rf-25', 'Agências Missionárias e Organizações'],
+    ]);
   });
 
   it('has the 6 non-functional requirements announced as "NF 01 — NF 06"', () => {
     expect(nonFunctionalRequirements.map((n) => n.code)).toEqual(Array.from({ length: 6 }, (_, i) => `NF.${i + 1}`));
+    expect(appSource).toContain('NF 01 — NF 06');
   });
 
   it('keeps the sidebar numbering (code with the RF/NF prefix stripped) numeric', () => {
