@@ -3,10 +3,11 @@ import { flattenRequirements } from '@/lib/checklist';
 import { allRequirements } from './requirements';
 
 // Node ids are the keys of everyone's saved checkmarks (localStorage + Vercel KV).
-// Snapshot of every id that existed before the 2026-12-17 spec update (Igreja Perseguida,
-// Conteúdos, Página Inicial, Organizações). An id may only disappear if it is listed in
-// RETIRED_IDS: those requirements changed meaning, so their old checkmarks must not carry over.
+// Every id that was ever published. An id may only disappear if it is listed in RETIRED_IDS:
+// those requirements changed meaning, so their old checkmarks must not carry over.
+// Append the ids of each release to BASELINE_IDS; never remove entries from either list.
 const BASELINE_IDS = [
+  // before the 2026-12-17 update (Igreja Perseguida, Conteúdos, Página Inicial, Organizações)
   'rf-1', 'rf-1-1', 'rf-1-2', 'rf-1-3', 'rf-1-4', 'rf-1-4-1', 'rf-1-5', 'rf-2', 'rf-2-1', 'rf-2-1-faith',
   'rf-2-1-new-faith', 'rf-2-1-persist', 'rf-2-3', 'rf-2-3-photo', 'rf-2-3-username', 'rf-3', 'rf-3-1',
   'rf-3-1-data', 'rf-3-1-agency', 'rf-3-1-agency-modal', 'rf-3-1-profile', 'rf-3-2', 'rf-3-3', 'rf-3-4',
@@ -30,6 +31,16 @@ const BASELINE_IDS = [
   'rnf-1-3', 'rnf-1-4', 'rnf-2', 'rnf-2-1', 'rnf-2-2', 'rnf-2-3', 'rnf-2-4', 'rnf-2-5', 'rnf-3', 'rnf-3-1',
   'rnf-4', 'rnf-4-1', 'rnf-4-2', 'rnf-4-3', 'rnf-4-4', 'rnf-4-5', 'rnf-4-5-context', 'rnf-4-5-breadcrumb',
   'rnf-4-5-privacy', 'rnf-5', 'rnf-5-1', 'rnf-5-2', 'rnf-5-3', 'rnf-6', 'rnf-6-1',
+  // added by the 2026-12-17 update
+  'rf-1-4-new-routes', 'rf-3-1-agency-unverified', 'rf-5-4-1-projects', 'rf-5-4-3', 'rf-6-2-1-home',
+  'rf-6-2-6', 'rf-6-2-7', 'rf-7-2-content', 'rf-13-1-type-agency', 'rf-13-3-page', 'rf-13-4-1-outside',
+  'rf-13-7-persecuted', 'rf-13-8', 'rf-13-8-1', 'rf-13-8-2', 'rf-14-4-curation', 'rf-18-4-persecuted',
+  'rf-18-7', 'rf-18-8', 'rf-18-9', 'rf-18-10', 'rf-18-11', 'rf-19-1-persecuted', 'rf-20-5-4',
+  'rf-20-7-extended', 'rf-21', 'rf-21-1', 'rf-21-2', 'rf-21-3', 'rf-21-4', 'rf-21-4-1', 'rf-21-4-2',
+  'rf-21-4-3', 'rf-21-4-4', 'rf-21-5', 'rf-21-6', 'rf-22', 'rf-22-1', 'rf-22-2', 'rf-22-3', 'rf-22-4',
+  'rf-22-5', 'rf-22-6', 'rf-22-6-1', 'rf-22-6-2', 'rf-22-6-3', 'rf-22-7', 'rf-23', 'rf-23-1', 'rf-23-2',
+  'rf-23-3', 'rf-23-4', 'rf-24', 'rf-24-1', 'rf-24-2', 'rf-24-3', 'rf-25', 'rf-25-1', 'rf-25-2', 'rf-25-3',
+  'rf-25-4', 'rnf-1-5', 'rnf-2-4-invalidation', 'rnf-4-1-domain',
 ];
 
 const RETIRED_IDS = [
@@ -38,6 +49,19 @@ const RETIRED_IDS = [
   'rf-13-3', // campaign page lists its projects; the "Ir para a seção de Projetos" button is gone
   'rf-13-4-1', // campaigns are no longer shown at the top of the Impact Projects section
   'rf-14-4', // curated projects come first, but no campaign container is shown anymore
+  // 2026-12-17, second round (persona pages, home as login screen, admin panel layout):
+  'rf-4-4-2', // personal feed moved to the profile's Postagens tab, connections feed to the home page
+  'rf-5-3-1', // the feed is no longer a profile tab; it sits at the end of the home page
+  'rf-6-2-1-home', // feed is fixed at the end of the home page, not a configurable section
+  'rf-7-2-content', // persona results now open the persona page instead of the campaign page
+  'rf-11-4', // supporter profile keeps only the Explorar tab
+  'rf-18-1', // the panel's default tab is now Visão Geral; approval lives under Usuários > Missionários
+  'rf-21-4-1', // personas now have their own page, always tied to the campaign
+  'rf-21-4-4', // personas are shown as vertically stacked cards linking to the persona page
+  'rf-24-2', // LATEST_POSTS is no longer a configurable section type
+  'rf-24-3', // feed is fixed at the end of the page instead of being a section
+  // 2026-12-17, third round (content form, home page editing):
+  'rf-22-4', // "em destaque" now means selected in a Destaques section of the home page
 ];
 
 describe('saved checklist progress survives requirement updates', () => {

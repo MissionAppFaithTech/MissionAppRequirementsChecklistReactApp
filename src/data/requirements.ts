@@ -19,7 +19,7 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-1-3', 'RF 1.3', 'Aprovação de cadastro', 'Administrador ou usuário com cargo de avaliador aprova manualmente as solicitações em área exclusiva do Painel Administrativo.'),
     item('rf-1-4', 'RF 1.4', 'Acesso sem autenticação em rotas públicas', 'Visitantes acessam perfis, doações, projetos, pesquisas, Home, campanhas e conteúdos apenas em modo de leitura.', [
       item('rf-1-4-1', 'RF 1.4.1', 'Fluxo de visitantes e alertas', 'Exibe convite para cadastro e alerta ao tentar uma ação protegida.'),
-      item('rf-1-4-new-routes', 'RF 1.4.a', 'Novas rotas públicas', 'Página Inicial, Página de Campanhas e páginas de campanha (inclusive Igreja Perseguida), Área de Conteúdos e Área da Igreja Perseguida; interações continuam exigindo login.'),
+      item('rf-1-4-new-routes', 'RF 1.4.a', 'Novas rotas públicas', 'Página Inicial, Página de Campanhas e páginas de campanha (inclusive Igreja Perseguida), Área de Conteúdos, Área da Igreja Perseguida e páginas de Personas; interações continuam exigindo login.'),
     ]),
     item('rf-1-5', 'RF 1.5', 'Acesso com autenticação', 'Usuários autenticados acessam as rotas com seus privilégios completos.'),
   ]),
@@ -63,7 +63,7 @@ export const functionalRequirements: RequirementNode[] = [
     ]),
     item('rf-4-4', 'RF 4.4', 'Interação social e conteúdo', 'Segue ministérios e acompanha timelines.', [
       item('rf-4-4-1', 'RF 4.4.1', 'Rede de conexões', 'Segue outros missionários.'),
-      item('rf-4-4-2', 'RF 4.4.2', 'Feeds pessoal e de conexões', 'Visualiza suas postagens e as de quem segue.'),
+      item('rf-4-4-2-feeds', 'RF 4.4.2', 'Feeds pessoal e de conexões', 'Feed pessoal na aba Postagens do perfil; feed de quem segue no final da Página Inicial, sua tela após o login.'),
     ]),
     item('rf-4-5', 'RF 4.5', 'Busca e descoberta', 'Localiza pessoas e projetos na plataforma.', [
       item('rf-4-5-1', 'RF 4.5.1', 'Pesquisa global', 'Pesquisa apoiadores, missionários e projetos.'),
@@ -80,7 +80,7 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-5-2-2', 'RF 5.2.2', 'Restrição', 'Não pode seguir outros apoiadores.'),
     ]),
     item('rf-5-3', 'RF 5.3', 'Feed do apoiador', 'Agrega cronologicamente publicações dos missionários seguidos.', [
-      item('rf-5-3-1', 'RF 5.3.1', 'Aba Feed', 'Exibe atualizações da rede de conexões.'),
+      item('rf-5-3-1-home', 'RF 5.3.1', 'Feed na Página Inicial', 'Postagens dos missionários seguidos no final da Página Inicial, tela exibida após o login; não é mais aba do perfil.'),
     ]),
     item('rf-5-4', 'RF 5.4', 'Descoberta e recomendação', 'Apresenta novas causas e buscas.', [
       item('rf-5-4-1-projects', 'RF 5.4.1', 'Aba Projetos de Impacto', 'Recomenda projetos, priorizando os associados a campanhas curadas; campanhas não aparecem na aba.'),
@@ -95,7 +95,7 @@ export const functionalRequirements: RequirementNode[] = [
   item('rf-6', 'RF 6', 'Barra de Navegação', 'NavBar adaptável, disponível em todas as páginas.', [
     item('rf-6-1', 'RF 6.1', 'Estrutura geral', 'Acesso rápido às funcionalidades essenciais.'),
     item('rf-6-2', 'RF 6.2', 'Itens para usuário autenticado', 'Home, pesquisar, projetos, conta, sair, conteúdos e Igreja Perseguida.', [
-      item('rf-6-2-1-home', 'RF 6.2.1', 'Home', 'Abre a Página Inicial Administrável (RF 24), onde o feed principal é a seção "Últimas Postagens".'),
+      item('rf-6-2-1-login-home', 'RF 6.2.1', 'Home', 'Abre a Página Inicial Administrável, também exibida logo após o login, com o feed fixo no final (RF 24.3).'),
       item('rf-6-2-2', 'RF 6.2.2', 'Pesquisar', 'Acessa busca de missionários e projetos.'),
       item('rf-6-2-3', 'RF 6.2.3', 'Projetos', 'Abre a exploração de novos projetos.'),
       item('rf-6-2-4', 'RF 6.2.4', 'Conta', 'Abre configurações de conta.'),
@@ -103,12 +103,12 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-6-2-6', 'RF 6.2.6', 'Conteúdos', 'Abre a Área de Conteúdos (RF 22); também visível para visitantes.'),
       item('rf-6-2-7', 'RF 6.2.7', 'Igreja Perseguida', 'Abre a Área da Igreja Perseguida (RF 23); também visível para visitantes.'),
     ]),
-    item('rf-6-3', 'RF 6.3', 'Comportamento do visitante', 'Exibe logo e ações de cadastro ou login.'),
+    item('rf-6-3', 'RF 6.3', 'Comportamento do visitante', 'Exibe logo e ações de cadastro ou login; a landing page tem o botão "Conhecer a plataforma".'),
   ]),
   item('rf-7', 'RF 7', 'Busca e Filtragem', 'Pesquisa global com resultados acionáveis.', [
     item('rf-7-1', 'RF 7.1', 'Acesso à busca', 'Ícone ou campo explícito no cabeçalho.'),
     item('rf-7-2', 'RF 7.2', 'Critérios de filtragem', 'Nome de usuário, título de projeto e campanha.'),
-    item('rf-7-2-content', 'RF 7.2.a', 'Busca de conteúdos e personas', 'Encontra títulos de Conteúdos e nomes narrativos de Personas (levando à página da campanha); itens retirados do ar não aparecem.'),
+    item('rf-7-2-search-content', 'RF 7.2.a', 'Busca de conteúdos e personas', 'Encontra títulos de Conteúdos e nomes narrativos de Personas (levando à página da Persona); itens retirados do ar não aparecem.'),
     item('rf-7-3', 'RF 7.3', 'Exibição de resultados', 'Lista ou grade com foto, nome e destino clicável.'),
   ]),
   item('rf-8', 'RF 8', 'Postagens', 'Publicações, likes e preparação para comentários.', [
@@ -139,11 +139,11 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-10-6', 'RF 10.6', 'Seguidores', 'Contador, cards clicáveis e paginação ou carregar mais.'),
     item('rf-10-7', 'RF 10.7', 'Aba Sobre', 'Bio, história, locais, agência, comunidade, pedidos e versículo; campos editáveis.'),
   ]),
-  item('rf-11', 'RF 11', 'Perfil do Apoiador', 'Perfil público com feed, exploração e edição.', [
+  item('rf-11', 'RF 11', 'Perfil do Apoiador', 'Perfil público com exploração e edição; o feed fica na Página Inicial.', [
     item('rf-11-1', 'RF 11.1', 'Identidade no cabeçalho', 'Avatar, nome, role, usuário, minibiografia e comunidade.'),
     item('rf-11-2', 'RF 11.2', 'Dono versus visitante', 'Dono vê seguindo e editar; visitante vê apenas o menu de denúncia.'),
     item('rf-11-3', 'RF 11.3', 'Botões de ação', 'Editar, seguindo e denúncia.'),
-    item('rf-11-4', 'RF 11.4', 'Navegação por abas', 'Feed e Explorar, com aba ativa destacada.'),
+    item('rf-11-4-explore', 'RF 11.4', 'Navegação por abas', 'Somente a aba Explorar, com aba ativa destacada; o feed fica na Página Inicial.'),
     item('rf-11-5', 'RF 11.5', 'Edição do perfil', 'Foto, nome, usuário e minibiografia; cancelar ou submeter.'),
     item('rf-11-6', 'RF 11.6', 'Seguindo', 'Lista paginada de missionários acompanhados.'),
   ]),
@@ -208,8 +208,8 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-17-2', 'RF 17.2', 'Autenticação administrativa e acesso ao painel', 'Administrador entra por credenciais administrativas; avaliador entra pelo login padrão (RF 1.1) e acessa o painel por atalho na interface.'),
     item('rf-17-3', 'RF 17.3', 'Privilégios', 'Avaliador exerce funções de administrador em todas as abas operacionais, sem permissões por área (inclusive Igreja Perseguida); atribuir/revogar o cargo e gerir contas de Administrador são prerrogativas exclusivas do Administrador (RF 18.6 e RF 20.6).'),
   ]),
-  item('rf-18', 'RF 18', 'Painel Administrativo', 'Aprovação, campanhas e personas, denúncias, avaliadores, organizações, conteúdos, Home, indicadores e histórico.', [
-    item('rf-18-1', 'RF 18.1', 'Solicitações pendentes', 'Painel de Aprovação é a aba padrão ao entrar, com lista paginada de missionários pendentes.'),
+  item('rf-18', 'RF 18', 'Painel Administrativo', 'Layout obrigatório do mockup com Visão Geral, usuários, conteúdos, mobilizações, Igreja Perseguida, moderação, configurações e histórico.', [
+    item('rf-18-1-pending', 'RF 18.1', 'Solicitações pendentes', 'Lista paginada de missionários pendentes em Usuários > Missionários; a aba padrão do painel é a Visão Geral.'),
     item('rf-18-2', 'RF 18.2', 'Interface de aprovação', 'Exibe dados básicos e ação Aprovar.'),
     item('rf-18-3', 'RF 18.3', 'Processamento da aprovação', 'Atualiza status e envia boas-vindas.', [
       item('rf-18-3-1', 'RF 18.3.1', 'Atualização de status', 'Torna o missionário ativo e apto a entrar.'),
@@ -232,10 +232,20 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-18-6-2', 'RF 18.6.2', 'Atribuição e revogação do cargo', 'Pesquisa usuário por e-mail, nome ou nome de usuário e concede ou revoga a role; a revogação devolve a conta ao perfil original e preserva o histórico de ações.'),
     ]),
     item('rf-18-7', 'RF 18.7', 'Gerenciamento de organizações', 'Pesquisa e edita agências e comunidades, verifica agências e altera a agência de missionários.'),
-    item('rf-18-8', 'RF 18.8', 'Gerenciamento de conteúdos', 'Lista, cria, agenda, publica, arquiva, destaca e classifica conteúdos como Igreja Perseguida.'),
-    item('rf-18-9', 'RF 18.9', 'Gerenciamento da página inicial', 'Cria, ativa, reordena e exclui seções da Home e escolhe os destaques, sem deploy.'),
-    item('rf-18-10', 'RF 18.10', 'Visão geral e indicadores', 'Usuários ativos, missionários, conteúdos, campanhas ativas e "Estou orando", com variação e sparkline de 30 dias.'),
+    item('rf-18-8', 'RF 18.8', 'Gerenciamento de conteúdos', 'Busca, cria pelo formulário (RF 22.8), pré-visualiza, agenda, publica, arquiva, exclui e classifica conteúdos como Igreja Perseguida.'),
+    item('rf-18-9', 'RF 18.9', 'Gerenciamento da página inicial', 'Edita seções por tipo de conteúdo (automático ou manual), escolhe os destaques, pré-visualiza, publica e restaura a Home, sem deploy.'),
+    item('rf-18-10', 'RF 18.10', 'Visão geral e indicadores', 'Tela inicial do painel no layout da Figura 18.', [
+      item('rf-18-10-1', 'RF 18.10.1', 'Banner de boas-vindas', 'Saudação com o nome do usuário e botão "Ver estatísticas detalhadas".'),
+      item('rf-18-10-2', 'RF 18.10.2', 'Cartões de indicadores', 'Usuários ativos, Conteúdos publicados e Missionários cadastrados, com variação e sparkline de 30 dias.'),
+      item('rf-18-10-3', 'RF 18.10.3', 'Estatísticas detalhadas', 'Gráficos ampliados dos três indicadores, dia a dia, nos últimos 30 dias.'),
+      item('rf-18-10-4', 'RF 18.10.4', 'Conteúdos em destaque', 'Conteúdos marcados em destaque, com "Ver todos" para a aba Conteúdos.'),
+      item('rf-18-10-5', 'RF 18.10.5', 'Atividades recentes', 'Últimas ações do histórico, com "Ver todas" para o Histórico de Alterações.'),
+      item('rf-18-10-6', 'RF 18.10.6', 'Atalhos para os módulos', 'Bloco "Gerencie os principais módulos": Conteúdos, Usuários, Mobilizações e Igreja Perseguida.'),
+    ]),
     item('rf-18-11', 'RF 18.11', 'Histórico de alterações', 'Registro somente leitura das ações administrativas, paginado e com filtros.'),
+    item('rf-18-12', 'RF 18.12', 'Layout e menu lateral', 'Layout obrigatório da Figura 18: Visão geral, Conteúdos, Usuários, Mobilizações, Igreja Perseguida, Moderação e Configurações; sem Reconhecimento, sino e Dica do dia.'),
+    item('rf-18-13', 'RF 18.13', 'Usuários: missionários e apoiadores', 'Missionários com a aprovação de pendentes; apoiadores somente para consulta.'),
+    item('rf-18-14', 'RF 18.14', 'Módulo Igreja Perseguida', 'Reúne conteúdos, campanhas e personas da Igreja Perseguida, com retirada e expurgo.'),
   ]),
   item('rf-19', 'RF 19', 'Histórico de Campanhas', 'Registro leve, auditável e consultável do ciclo das campanhas.', [
     item('rf-19-1', 'RF 19.1', 'Registro histórico', 'Campanha, datas, projetos associados e missionários relacionados.'),
@@ -263,10 +273,12 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-21-2', 'RF 21.2', 'Vínculo obrigatório com agência', 'Exatamente uma Agência Parceira Verificada para salvar (até rascunho) e publicar; a agência envia as histórias fora da plataforma e não tem login.'),
     item('rf-21-3', 'RF 21.3', 'Campos e restrições', 'Todos os campos do RF 13.1 com datas; redirecionamento para a doação da agência; "País ou Região" opcional em texto livre; sem projetos nem missionários.'),
     item('rf-21-4', 'RF 21.4', 'Personas', 'Exclusivas deste tipo de campanha; zero ou mais por campanha; não são usuários nem perfis.', [
-      item('rf-21-4-1', 'RF 21.4.1', 'Regras gerais', 'Pertencem só à sua campanha e continuam no histórico quando ela é arquivada.'),
+      item('rf-21-4-1-rules', 'RF 21.4.1', 'Regras gerais', 'Pertencem só à sua campanha, têm página própria vinculada a ela e continuam no histórico quando ela é arquivada.'),
       item('rf-21-4-2', 'RF 21.4.2', 'Campos da persona', 'Nome narrativo, história, imagem ilustrativa ou autorizada pela agência, País ou Região e tipo de representação (isFictional).'),
       item('rf-21-4-3', 'RF 21.4.3', 'Proteção de identidade', 'A identidade real nunca é armazenada, em nenhum campo, log ou metadado.'),
-      item('rf-21-4-4', 'RF 21.4.4', 'Exibição da persona', 'Cards na página da campanha com rótulo "Identidade protegida" ou "Representação narrativa"; nome pesquisável.'),
+      item('rf-21-4-4-cards', 'RF 21.4.4', 'Cards de persona', 'Cards empilhados verticalmente na página da campanha, com imagem, nome, rótulo, local, trecho e "Ler história".'),
+      item('rf-21-4-5', 'RF 21.4.5', 'Página da persona', 'URL aninhada à campanha, cabeçalho da campanha com "Voltar", história completa, compartilhamento, outras personas e doação da agência.'),
+      item('rf-21-4-6', 'RF 21.4.6', 'URL de persona indisponível', 'Retirada, expurgada ou com campanha não publicada: "Esta história não está mais disponível", com link para a campanha se publicada.'),
     ]),
     item('rf-21-5', 'RF 21.5', 'Exibição da campanha', 'Pública como as demais: Área da Igreja Perseguida, Página de Campanhas, Home e página própria; fora da exploração de projetos.'),
     item('rf-21-6', 'RF 21.6', 'Retirada emergencial e expurgo', 'Retira do ar na hora a campanha ou uma persona e apaga para sempre história e imagem, mantendo só nome narrativo e datas.'),
@@ -275,7 +287,7 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-22-1', 'RF 22.1', 'Entidade central de conteúdo', 'Um único Content para todos os formatos, separado das Postagens dos missionários.'),
     item('rf-22-2', 'RF 22.2', 'Tipos de conteúdo', 'ARTICLE, VIDEO e MATERIAL (só links externos), EVENT, TRAINING, LETTER, REPORT e PRAYER_REQUEST.'),
     item('rf-22-3', 'RF 22.3', 'Visibilidade', 'Todo conteúdo publicado é público, inclusive para visitantes.'),
-    item('rf-22-4', 'RF 22.4', 'Ciclo de vida e destaque', 'Rascunho, Agendado, Publicado e Arquivado; marcação "em destaque".'),
+    item('rf-22-4-lifecycle', 'RF 22.4', 'Ciclo de vida e destaque', 'Rascunho, Agendado, Publicado e Arquivado; "em destaque" quando selecionado numa seção Destaques da Home.'),
     item('rf-22-5', 'RF 22.5', 'Eventos e treinamentos externos', 'Divulgação com link externo; arquivamento automático depois da data de término.'),
     item('rf-22-6', 'RF 22.6', 'Interações', 'Curtir, compartilhar e "Estou orando"; sem comentários.', [
       item('rf-22-6-1', 'RF 22.6.1', 'Curtidas', 'Usuários autenticados curtem e descurtem; visitantes recebem o alerta de cadastro.'),
@@ -283,6 +295,14 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-22-6-3', 'RF 22.6.3', '"Estou orando"', 'Marcar e desmarcar em Pedidos de Oração; total público; quem ora nunca é exibido.'),
     ]),
     item('rf-22-7', 'RF 22.7', 'Área de Conteúdos', 'Listagem paginada dos conteúdos publicados com filtro por tipo.'),
+    item('rf-22-8', 'RF 22.8', 'Formulário de criação e edição', 'Escolhe o tipo e preenche campos comuns e específicos na aba Conteúdos do painel.', [
+      item('rf-22-8-1', 'RF 22.8.1', 'Campos comuns', 'Título até 150 caracteres, resumo até 300, capa (exceto pedidos de oração), classificação Igreja Perseguida e rascunho, publicar ou agendar.'),
+      item('rf-22-8-2', 'RF 22.8.2', 'Editor de texto rico', 'Artigos, cartas e relatórios com títulos, negrito, itálico, listas, citação, links e imagens; até 1.500 palavras.'),
+      item('rf-22-8-3', 'RF 22.8.3', 'Links', 'Links no texto e lista opcional de "Links relacionados"; externos abrem em nova aba.'),
+      item('rf-22-8-4', 'RF 22.8.4', 'Campos por tipo', 'Autor livre no artigo; link no vídeo e no material; evento com datas, modalidade, local, organização, link e gratuito/pago; treinamento com datas opcionais e carga horária.'),
+      item('rf-22-8-5', 'RF 22.8.5', 'Edição de conteúdo publicado', 'Alteração vai ao ar na hora e a página mostra "Atualizado em {data}".'),
+      item('rf-22-8-6', 'RF 22.8.6', 'Exclusão de conteúdo', 'Exclui qualquer conteúdo com confirmação; some de listas, busca e Home, e a ação fica no histórico.'),
+    ]),
   ]),
   item('rf-23', 'RF 23', 'Área da Igreja Perseguida', 'Área dedicada que reúne conteúdos classificados e campanhas da Igreja Perseguida.', [
     item('rf-23-1', 'RF 23.1', 'Página dedicada', 'Conteúdos com a classificação e campanhas publicadas, com filtro por tipo.'),
@@ -290,10 +310,15 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-23-3', 'RF 23.3', 'Proteção de identidades nos conteúdos', 'Mesmas regras das personas: autoria anonimizada ou narrativa, local até país, imagens ilustrativas ou autorizadas.'),
     item('rf-23-4', 'RF 23.4', 'Retirada emergencial e expurgo', 'Retira do ar e expurga conteúdos da Igreja Perseguida, mantendo só título, tipo e datas.'),
   ]),
-  item('rf-24', 'RF 24', 'Página Inicial Administrável', 'Home montada por seções configuradas no painel, igual para visitantes e usuários autenticados.', [
+  item('rf-24', 'RF 24', 'Página Inicial Administrável', 'Tela após o login e pelo botão "Conhecer a plataforma", montada por seções configuradas no painel, com o feed no final.', [
     item('rf-24-1', 'RF 24.1', 'Seções configuráveis', 'HomeSection com tipo, título, posição, ativo e configuração, sem depender de código.'),
-    item('rf-24-2', 'RF 24.2', 'Tipos de seção', 'Destaques, últimos artigos, vídeos, materiais, eventos, treinamentos, campanhas e últimas postagens.'),
-    item('rf-24-3', 'RF 24.3', 'Feed como seção', 'Usuário autenticado vê seu feed em "Últimas Postagens"; visitante vê as postagens públicas mais recentes.'),
+    item('rf-24-2-sections', 'RF 24.2', 'Tipos de seção', 'Cada seção é de um tipo de conteúdo, de Campanhas, de Igreja Perseguida ou Destaques (seleção livre de qualquer conteúdo).', [
+      item('rf-24-2-sections-mode', 'RF 24.2.1', 'Modo automático ou manual', 'Automático mostra os mais recentes do tipo; manual escolhe e ordena itens do tipo; Destaques é sempre manual.'),
+      item('rf-24-2-sections-config', 'RF 24.2.2', 'Configuração da seção', 'Título editável, 3 a 12 itens, ativa ou inativa, tipo repetível; itens despublicados somem sozinhos.'),
+    ]),
+    item('rf-24-3-fixed-feed', 'RF 24.3', 'Feed fixo no final', 'Sempre por último e sem poder ser removido; mostra quem o usuário segue ou, para visitantes e quem não segue ninguém, as postagens públicas recentes.'),
+    item('rf-24-4', 'RF 24.4', 'Acesso pela landing page', 'Botão "Conhecer a plataforma" leva o visitante à Página Inicial em modo de leitura.'),
+    item('rf-24-5', 'RF 24.5', 'Edição, pré-visualização e publicação', 'Alterações ficam em rascunho, podem ser pré-visualizadas, vão ao ar com "Publicar alterações" e a versão anterior pode ser restaurada.'),
   ]),
   item('rf-25', 'RF 25', 'Agências Missionárias e Organizações', 'Agências e comunidades de fé como registros, sem login, com status de verificação.', [
     item('rf-25-1', 'RF 25.1', 'Organizações', 'Agências e comunidades de fé são registros sem conta nem acesso à plataforma.'),
