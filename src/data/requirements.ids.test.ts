@@ -60,6 +60,8 @@ const RETIRED_IDS = [
   'rf-21-4-4', // personas are shown as vertically stacked cards linking to the persona page
   'rf-24-2', // LATEST_POSTS is no longer a configurable section type
   'rf-24-3', // feed is fixed at the end of the page instead of being a section
+  // 2026-12-17, third round (content form, home page editing):
+  'rf-22-4', // "em destaque" now means selected in a Destaques section of the home page
 ];
 
 describe('saved checklist progress survives requirement updates', () => {

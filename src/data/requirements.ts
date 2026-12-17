@@ -232,8 +232,8 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-18-6-2', 'RF 18.6.2', 'Atribuição e revogação do cargo', 'Pesquisa usuário por e-mail, nome ou nome de usuário e concede ou revoga a role; a revogação devolve a conta ao perfil original e preserva o histórico de ações.'),
     ]),
     item('rf-18-7', 'RF 18.7', 'Gerenciamento de organizações', 'Pesquisa e edita agências e comunidades, verifica agências e altera a agência de missionários.'),
-    item('rf-18-8', 'RF 18.8', 'Gerenciamento de conteúdos', 'Lista, cria, agenda, publica, arquiva, destaca e classifica conteúdos como Igreja Perseguida.'),
-    item('rf-18-9', 'RF 18.9', 'Gerenciamento da página inicial', 'Cria, ativa, reordena e exclui seções da Home e escolhe os destaques, sem deploy.'),
+    item('rf-18-8', 'RF 18.8', 'Gerenciamento de conteúdos', 'Busca, cria pelo formulário (RF 22.8), pré-visualiza, agenda, publica, arquiva, exclui e classifica conteúdos como Igreja Perseguida.'),
+    item('rf-18-9', 'RF 18.9', 'Gerenciamento da página inicial', 'Edita seções por tipo de conteúdo (automático ou manual), escolhe os destaques, pré-visualiza, publica e restaura a Home, sem deploy.'),
     item('rf-18-10', 'RF 18.10', 'Visão geral e indicadores', 'Tela inicial do painel no layout da Figura 18.', [
       item('rf-18-10-1', 'RF 18.10.1', 'Banner de boas-vindas', 'Saudação com o nome do usuário e botão "Ver estatísticas detalhadas".'),
       item('rf-18-10-2', 'RF 18.10.2', 'Cartões de indicadores', 'Usuários ativos, Conteúdos publicados e Missionários cadastrados, com variação e sparkline de 30 dias.'),
@@ -287,7 +287,7 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-22-1', 'RF 22.1', 'Entidade central de conteúdo', 'Um único Content para todos os formatos, separado das Postagens dos missionários.'),
     item('rf-22-2', 'RF 22.2', 'Tipos de conteúdo', 'ARTICLE, VIDEO e MATERIAL (só links externos), EVENT, TRAINING, LETTER, REPORT e PRAYER_REQUEST.'),
     item('rf-22-3', 'RF 22.3', 'Visibilidade', 'Todo conteúdo publicado é público, inclusive para visitantes.'),
-    item('rf-22-4', 'RF 22.4', 'Ciclo de vida e destaque', 'Rascunho, Agendado, Publicado e Arquivado; marcação "em destaque".'),
+    item('rf-22-4-lifecycle', 'RF 22.4', 'Ciclo de vida e destaque', 'Rascunho, Agendado, Publicado e Arquivado; "em destaque" quando selecionado numa seção Destaques da Home.'),
     item('rf-22-5', 'RF 22.5', 'Eventos e treinamentos externos', 'Divulgação com link externo; arquivamento automático depois da data de término.'),
     item('rf-22-6', 'RF 22.6', 'Interações', 'Curtir, compartilhar e "Estou orando"; sem comentários.', [
       item('rf-22-6-1', 'RF 22.6.1', 'Curtidas', 'Usuários autenticados curtem e descurtem; visitantes recebem o alerta de cadastro.'),
@@ -295,6 +295,14 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-22-6-3', 'RF 22.6.3', '"Estou orando"', 'Marcar e desmarcar em Pedidos de Oração; total público; quem ora nunca é exibido.'),
     ]),
     item('rf-22-7', 'RF 22.7', 'Área de Conteúdos', 'Listagem paginada dos conteúdos publicados com filtro por tipo.'),
+    item('rf-22-8', 'RF 22.8', 'Formulário de criação e edição', 'Escolhe o tipo e preenche campos comuns e específicos na aba Conteúdos do painel.', [
+      item('rf-22-8-1', 'RF 22.8.1', 'Campos comuns', 'Título até 150 caracteres, resumo até 300, capa (exceto pedidos de oração), classificação Igreja Perseguida e rascunho, publicar ou agendar.'),
+      item('rf-22-8-2', 'RF 22.8.2', 'Editor de texto rico', 'Artigos, cartas e relatórios com títulos, negrito, itálico, listas, citação, links e imagens; até 1.500 palavras.'),
+      item('rf-22-8-3', 'RF 22.8.3', 'Links', 'Links no texto e lista opcional de "Links relacionados"; externos abrem em nova aba.'),
+      item('rf-22-8-4', 'RF 22.8.4', 'Campos por tipo', 'Autor livre no artigo; link no vídeo e no material; evento com datas, modalidade, local, organização, link e gratuito/pago; treinamento com datas opcionais e carga horária.'),
+      item('rf-22-8-5', 'RF 22.8.5', 'Edição de conteúdo publicado', 'Alteração vai ao ar na hora e a página mostra "Atualizado em {data}".'),
+      item('rf-22-8-6', 'RF 22.8.6', 'Exclusão de conteúdo', 'Exclui qualquer conteúdo com confirmação; some de listas, busca e Home, e a ação fica no histórico.'),
+    ]),
   ]),
   item('rf-23', 'RF 23', 'Área da Igreja Perseguida', 'Área dedicada que reúne conteúdos classificados e campanhas da Igreja Perseguida.', [
     item('rf-23-1', 'RF 23.1', 'Página dedicada', 'Conteúdos com a classificação e campanhas publicadas, com filtro por tipo.'),
@@ -304,9 +312,13 @@ export const functionalRequirements: RequirementNode[] = [
   ]),
   item('rf-24', 'RF 24', 'Página Inicial Administrável', 'Tela após o login e pelo botão "Conhecer a plataforma", montada por seções configuradas no painel, com o feed no final.', [
     item('rf-24-1', 'RF 24.1', 'Seções configuráveis', 'HomeSection com tipo, título, posição, ativo e configuração, sem depender de código.'),
-    item('rf-24-2-types', 'RF 24.2', 'Tipos de seção', 'Destaques, últimos artigos, vídeos, materiais, eventos, treinamentos e campanhas; o feed não é seção configurável.'),
+    item('rf-24-2-sections', 'RF 24.2', 'Tipos de seção', 'Cada seção é de um tipo de conteúdo, de Campanhas, de Igreja Perseguida ou Destaques (seleção livre de qualquer conteúdo).', [
+      item('rf-24-2-sections-mode', 'RF 24.2.1', 'Modo automático ou manual', 'Automático mostra os mais recentes do tipo; manual escolhe e ordena itens do tipo; Destaques é sempre manual.'),
+      item('rf-24-2-sections-config', 'RF 24.2.2', 'Configuração da seção', 'Título editável, 3 a 12 itens, ativa ou inativa, tipo repetível; itens despublicados somem sozinhos.'),
+    ]),
     item('rf-24-3-fixed-feed', 'RF 24.3', 'Feed fixo no final', 'Sempre por último e sem poder ser removido; mostra quem o usuário segue ou, para visitantes e quem não segue ninguém, as postagens públicas recentes.'),
     item('rf-24-4', 'RF 24.4', 'Acesso pela landing page', 'Botão "Conhecer a plataforma" leva o visitante à Página Inicial em modo de leitura.'),
+    item('rf-24-5', 'RF 24.5', 'Edição, pré-visualização e publicação', 'Alterações ficam em rascunho, podem ser pré-visualizadas, vão ao ar com "Publicar alterações" e a versão anterior pode ser restaurada.'),
   ]),
   item('rf-25', 'RF 25', 'Agências Missionárias e Organizações', 'Agências e comunidades de fé como registros, sem login, com status de verificação.', [
     item('rf-25-1', 'RF 25.1', 'Organizações', 'Agências e comunidades de fé são registros sem conta nem acesso à plataforma.'),
