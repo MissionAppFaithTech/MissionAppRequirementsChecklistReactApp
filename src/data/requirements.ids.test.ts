@@ -41,6 +41,13 @@ const BASELINE_IDS = [
   'rf-22-5', 'rf-22-6', 'rf-22-6-1', 'rf-22-6-2', 'rf-22-6-3', 'rf-22-7', 'rf-23', 'rf-23-1', 'rf-23-2',
   'rf-23-3', 'rf-23-4', 'rf-24', 'rf-24-1', 'rf-24-2', 'rf-24-3', 'rf-25', 'rf-25-1', 'rf-25-2', 'rf-25-3',
   'rf-25-4', 'rnf-1-5', 'rnf-2-4-invalidation', 'rnf-4-1-domain',
+  // published by the 2026-12-17 second and third rounds
+  'rf-4-4-2-feeds', 'rf-5-3-1-home', 'rf-6-2-1-login-home', 'rf-7-2-search-content', 'rf-11-4-explore',
+  'rf-18-1-pending', 'rf-18-10-1', 'rf-18-10-2', 'rf-18-10-3', 'rf-18-10-4', 'rf-18-10-5', 'rf-18-10-6',
+  'rf-18-12', 'rf-18-13', 'rf-18-14', 'rf-21-4-1-rules', 'rf-21-4-4-cards', 'rf-21-4-5', 'rf-21-4-6',
+  'rf-22-4-lifecycle', 'rf-22-8', 'rf-22-8-1', 'rf-22-8-2', 'rf-22-8-3', 'rf-22-8-4', 'rf-22-8-5',
+  'rf-22-8-6', 'rf-24-2-sections', 'rf-24-2-sections-mode', 'rf-24-2-sections-config', 'rf-24-3-fixed-feed',
+  'rf-24-4', 'rf-24-5',
 ];
 
 const RETIRED_IDS = [
@@ -62,6 +69,8 @@ const RETIRED_IDS = [
   'rf-24-3', // feed is fixed at the end of the page instead of being a section
   // 2026-12-17, third round (content form, home page editing):
   'rf-22-4', // "em destaque" now means selected in a Destaques section of the home page
+  // 2026-12-17, fourth round (featured campaign on the home page):
+  'rf-18-10-4', // the panel block became "Em destaque" and also lists the featured campaign
 ];
 
 describe('saved checklist progress survives requirement updates', () => {

@@ -190,7 +190,10 @@ export const functionalRequirements: RequirementNode[] = [
   ]),
   item('rf-15', 'RF 15', 'Configurações de Conta', 'Área privada para credenciais e dados eclesiásticos.', [
     item('rf-15-1', 'RF 15.1', 'Acesso às configurações', 'Restrito ao próprio usuário autenticado.'),
-    item('rf-15-2', 'RF 15.2', 'Credenciais de acesso', 'Altera e-mail com senha atual e redefine senha com confirmação.'),
+    item('rf-15-2', 'RF 15.2', 'Credenciais de acesso', 'Altera e-mail com senha atual e redefine senha com confirmação.', [
+      item('rf-15-2-1', 'RF 15.2.1', 'Alteração de e-mail de login', 'Altera o e-mail de login confirmando a senha atual.'),
+      item('rf-15-2-2', 'RF 15.2.2', 'Redefinição de senha', 'Troca a senha com a senha atual e confirmação, ou dispara o link seguro de redefinição por e-mail.'),
+    ]),
     item('rf-15-3', 'RF 15.3', 'Dados eclesiásticos', 'Atualiza comunidade, endereço, site, telefones e pastor livremente, a qualquer momento, sem prazo limite nem pedido formal à administração.'),
     item('rf-15-4', 'RF 15.4', 'Validações e segurança', 'Confere e-mail em uso e notifica alterações sensíveis.'),
     item('rf-15-5', 'RF 15.5', 'Exclusão e soft delete', 'Apoiadores podem ter hard delete; missionários e denúncias usam exclusão lógica.'),
@@ -238,7 +241,7 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-18-10-1', 'RF 18.10.1', 'Banner de boas-vindas', 'Saudação com o nome do usuário e botão "Ver estatísticas detalhadas".'),
       item('rf-18-10-2', 'RF 18.10.2', 'Cartões de indicadores', 'Usuários ativos, Conteúdos publicados e Missionários cadastrados, com variação e sparkline de 30 dias.'),
       item('rf-18-10-3', 'RF 18.10.3', 'Estatísticas detalhadas', 'Gráficos ampliados dos três indicadores, dia a dia, nos últimos 30 dias.'),
-      item('rf-18-10-4', 'RF 18.10.4', 'Conteúdos em destaque', 'Conteúdos marcados em destaque, com "Ver todos" para a aba Conteúdos.'),
+      item('rf-18-10-4-featured', 'RF 18.10.4', 'Em destaque', 'Lista os itens dos Destaques da Home (conteúdos e a Campanha em Destaque) com o tipo de cada um, e "Ver todos" para Conteúdos.'),
       item('rf-18-10-5', 'RF 18.10.5', 'Atividades recentes', 'Últimas ações do histórico, com "Ver todas" para o Histórico de Alterações.'),
       item('rf-18-10-6', 'RF 18.10.6', 'Atalhos para os módulos', 'Bloco "Gerencie os principais módulos": Conteúdos, Usuários, Mobilizações e Igreja Perseguida.'),
     ]),
@@ -315,6 +318,7 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-24-2-sections', 'RF 24.2', 'Tipos de seção', 'Cada seção é de um tipo de conteúdo, de Campanhas, de Igreja Perseguida ou Destaques (seleção livre de qualquer conteúdo).', [
       item('rf-24-2-sections-mode', 'RF 24.2.1', 'Modo automático ou manual', 'Automático mostra os mais recentes do tipo; manual escolhe e ordena itens do tipo; Destaques é sempre manual.'),
       item('rf-24-2-sections-config', 'RF 24.2.2', 'Configuração da seção', 'Título editável, 3 a 12 itens, ativa ou inativa, tipo repetível; itens despublicados somem sozinhos.'),
+      item('rf-24-2-sections-campaign', 'RF 24.2.3', 'Campanha em Destaque nos Destaques', 'A campanha marcada como Campanha em Destaque entra sozinha como primeiro card fixo da primeira seção Destaques, ocupando uma vaga; campanhas não entram manualmente.'),
     ]),
     item('rf-24-3-fixed-feed', 'RF 24.3', 'Feed fixo no final', 'Sempre por último e sem poder ser removido; mostra quem o usuário segue ou, para visitantes e quem não segue ninguém, as postagens públicas recentes.'),
     item('rf-24-4', 'RF 24.4', 'Acesso pela landing page', 'Botão "Conhecer a plataforma" leva o visitante à Página Inicial em modo de leitura.'),
