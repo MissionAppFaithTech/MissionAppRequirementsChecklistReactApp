@@ -349,7 +349,7 @@ function App() {
             <div className="hero-site-link">
               <span>Site com todos os requisitos especificados e detalhados:</span>
               <br />
-              <a href="https://missionappfaithtech.github.io/MissionAppRequirementsList/" target="_blank" rel="noreferrer">https://missionappfaithtech.github.io/MissionAppRequirementsList/ ↗</a>
+              <a href="https://mission-app-requirements-list.vercel.app/" target="_blank" rel="noreferrer">https://mission-app-requirements-list.vercel.app/ ↗</a>
             </div>
           </section>
           <section className="summary-card" aria-label="Resumo do checklist">
