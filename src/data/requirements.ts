@@ -17,8 +17,9 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-1-1', 'RF 1.1', 'Login', 'Fluxo padrão de e-mail e senha para apoiadores e missionários (inclusive com cargo de avaliador) e administradores.'),
     item('rf-1-2', 'RF 1.2', 'Redefinição de senha', 'Fluxo seguro de recuperação por e-mail.'),
     item('rf-1-3', 'RF 1.3', 'Aprovação de cadastro', 'Administrador ou usuário com cargo de avaliador aprova manualmente as solicitações em área exclusiva do Painel Administrativo.'),
-    item('rf-1-4', 'RF 1.4', 'Acesso sem autenticação em rotas públicas', 'Visitantes acessam perfis, doações, projetos e pesquisas apenas em modo de leitura.', [
+    item('rf-1-4', 'RF 1.4', 'Acesso sem autenticação em rotas públicas', 'Visitantes acessam perfis, doações, projetos, pesquisas, Home, campanhas e conteúdos apenas em modo de leitura.', [
       item('rf-1-4-1', 'RF 1.4.1', 'Fluxo de visitantes e alertas', 'Exibe convite para cadastro e alerta ao tentar uma ação protegida.'),
+      item('rf-1-4-new-routes', 'RF 1.4.a', 'Novas rotas públicas', 'Página Inicial, Página de Campanhas e páginas de campanha (inclusive Igreja Perseguida), Área de Conteúdos e Área da Igreja Perseguida; interações continuam exigindo login.'),
     ]),
     item('rf-1-5', 'RF 1.5', 'Acesso com autenticação', 'Usuários autenticados acessam as rotas com seus privilégios completos.'),
   ]),
@@ -38,6 +39,7 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-3-1-data', 'RF 3.1.1', 'Informações necessárias', 'E-mail, telefones, identidade, bio, comunidade, pastor e agência missionária.'),
       item('rf-3-1-agency', 'RF 3.1.2', 'Agências missionárias', 'Busca, seleção e criação de agência em fluxo equivalente ao da comunidade de fé.', [
         item('rf-3-1-agency-modal', 'RF 3.1.2.a', 'Modal de cadastro da agência', 'Nome, país, estado, cidade e telefone obrigatório, além de dados opcionais.'),
+        item('rf-3-1-agency-unverified', 'RF 3.1.2.b', 'Agência nasce não verificada', 'Agência criada no cadastro fica "Não verificada" até o Administrador ou Avaliador verificá-la (RF 25).'),
       ]),
       item('rf-3-1-profile', 'RF 3.1.3', 'Gerenciamento de perfil do missionário', 'Edição de dados, foto otimizada e validação de nome de usuário.'),
     ]),
@@ -81,8 +83,9 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-5-3-1', 'RF 5.3.1', 'Aba Feed', 'Exibe atualizações da rede de conexões.'),
     ]),
     item('rf-5-4', 'RF 5.4', 'Descoberta e recomendação', 'Apresenta novas causas e buscas.', [
-      item('rf-5-4-1', 'RF 5.4.1', 'Aba Projetos de Impacto', 'Recomenda projetos e campanhas.'),
+      item('rf-5-4-1-projects', 'RF 5.4.1', 'Aba Projetos de Impacto', 'Recomenda projetos, priorizando os associados a campanhas curadas; campanhas não aparecem na aba.'),
       item('rf-5-4-2', 'RF 5.4.2', 'Pesquisa', 'Busca missionários e projetos específicos.'),
+      item('rf-5-4-3', 'RF 5.4.3', 'Campanhas e conteúdos', 'Vê e compartilha campanhas e conteúdos, curte conteúdos e marca "Estou orando"; apoio financeiro fora da plataforma.'),
     ]),
     item('rf-5-5', 'RF 5.5', 'Interação e doação', 'Visita perfis e realiza contribuições externas.', [
       item('rf-5-5-1', 'RF 5.5.1', 'Visualização de perfis', 'Vê bio, contato, projetos, campanhas e postagens.'),
@@ -91,18 +94,21 @@ export const functionalRequirements: RequirementNode[] = [
   ]),
   item('rf-6', 'RF 6', 'Barra de Navegação', 'NavBar adaptável, disponível em todas as páginas.', [
     item('rf-6-1', 'RF 6.1', 'Estrutura geral', 'Acesso rápido às funcionalidades essenciais.'),
-    item('rf-6-2', 'RF 6.2', 'Itens para usuário autenticado', 'Home, pesquisar, projetos, conta e sair.', [
-      item('rf-6-2-1', 'RF 6.2.1', 'Home', 'Redireciona para o feed principal.'),
+    item('rf-6-2', 'RF 6.2', 'Itens para usuário autenticado', 'Home, pesquisar, projetos, conta, sair, conteúdos e Igreja Perseguida.', [
+      item('rf-6-2-1-home', 'RF 6.2.1', 'Home', 'Abre a Página Inicial Administrável (RF 24), onde o feed principal é a seção "Últimas Postagens".'),
       item('rf-6-2-2', 'RF 6.2.2', 'Pesquisar', 'Acessa busca de missionários e projetos.'),
       item('rf-6-2-3', 'RF 6.2.3', 'Projetos', 'Abre a exploração de novos projetos.'),
       item('rf-6-2-4', 'RF 6.2.4', 'Conta', 'Abre configurações de conta.'),
       item('rf-6-2-5', 'RF 6.2.5', 'Sair', 'Encerra a sessão.'),
+      item('rf-6-2-6', 'RF 6.2.6', 'Conteúdos', 'Abre a Área de Conteúdos (RF 22); também visível para visitantes.'),
+      item('rf-6-2-7', 'RF 6.2.7', 'Igreja Perseguida', 'Abre a Área da Igreja Perseguida (RF 23); também visível para visitantes.'),
     ]),
     item('rf-6-3', 'RF 6.3', 'Comportamento do visitante', 'Exibe logo e ações de cadastro ou login.'),
   ]),
   item('rf-7', 'RF 7', 'Busca e Filtragem', 'Pesquisa global com resultados acionáveis.', [
     item('rf-7-1', 'RF 7.1', 'Acesso à busca', 'Ícone ou campo explícito no cabeçalho.'),
     item('rf-7-2', 'RF 7.2', 'Critérios de filtragem', 'Nome de usuário, título de projeto e campanha.'),
+    item('rf-7-2-content', 'RF 7.2.a', 'Busca de conteúdos e personas', 'Encontra títulos de Conteúdos e nomes narrativos de Personas (levando à página da campanha); itens retirados do ar não aparecem.'),
     item('rf-7-3', 'RF 7.3', 'Exibição de resultados', 'Lista ou grade com foto, nome e destino clicável.'),
   ]),
   item('rf-8', 'RF 8', 'Postagens', 'Publicações, likes e preparação para comentários.', [
@@ -150,18 +156,24 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-12-2', 'RF 12.2', 'Visão do apoiador', 'Exibe mensagem e método configurado; pagamento ocorre fora do app.'),
     item('rf-12-3', 'RF 12.3', 'Segurança e processamento', 'Não armazena cartões nem participa do processamento financeiro.'),
   ]),
-  item('rf-13', 'RF 13', 'Campanhas de Divulgação', 'Campanhas administradas para promover projetos associados.', [
+  item('rf-13', 'RF 13', 'Campanhas de Divulgação', 'Campanhas Default e da Igreja Perseguida, com página própria e Página de Campanhas.', [
     item('rf-13-1', 'RF 13.1', 'Cadastro de campanhas', 'Título, subtítulo, descrição, banners, selo, imagens, links e datas.'),
+    item('rf-13-1-type-agency', 'RF 13.1.a', 'Tipo, agência e foco em conscientização', 'Tipo Default ou Igreja Perseguida; agência parceira verificada opcional (Default) ou obrigatória (Igreja Perseguida); sem metas nem valores arrecadados.'),
     item('rf-13-2', 'RF 13.2', 'Associação de projetos', 'Uma campanha pode ter vários projetos; um projeto pode estar em várias campanhas.'),
-    item('rf-13-3', 'RF 13.3', 'Página da campanha', 'Página própria com conteúdo, imagens, links e botão para projetos.'),
-    item('rf-13-4', 'RF 13.4', 'Exploração de projetos', 'Campanha no topo da exploração e projetos associados abaixo.', [
-      item('rf-13-4-1', 'RF 13.4.1', 'Exibição da campanha', 'Carrossel, selo, datas, detalhes e ações.'),
-      item('rf-13-4-2', 'RF 13.4.2', 'Projetos vinculados', 'Cards exibem selo e título da campanha.'),
+    item('rf-13-3-page', 'RF 13.3', 'Página da campanha', 'Página própria acessada pela Home e pela Página de Campanhas, com agência vinculada, cards dos projetos associados (Default) ou personas (Igreja Perseguida); sem botão "Ir para a seção de Projetos".'),
+    item('rf-13-4', 'RF 13.4', 'Relação com a exploração de projetos', 'Campanhas ficam fora da Seção de Projetos de Impacto; projetos em campanha são sinalizados e priorizados.', [
+      item('rf-13-4-1-outside', 'RF 13.4.1', 'Campanhas fora da Seção de Projetos', 'Nenhuma campanha é exibida na Aba de Exploração; só na Home, na Página de Campanhas, na própria página e (Igreja Perseguida) na Área da Igreja Perseguida.'),
+      item('rf-13-4-2', 'RF 13.4.2', 'Projetos vinculados', 'Cards exibem selo e título da campanha e aparecem com prioridade (RF 14.4).'),
       item('rf-13-4-3', 'RF 13.4.3', 'Descoberta de campanhas', 'Campanhas aparecem nas buscas.'),
     ]),
     item('rf-13-5', 'RF 13.5', 'Compartilhamento', 'Cada campanha tem URL própria.'),
     item('rf-13-6', 'RF 13.6', 'Exibição pública', 'Somente campanhas Publicadas aparecem; rascunhos e arquivadas ficam ocultas.'),
     item('rf-13-7', 'RF 13.7', 'Padrão de criação', 'Factory Method e Template Method sustentam tipos futuros sem duplicação.'),
+    item('rf-13-7-persecuted', 'RF 13.7.a', 'Subclasse Campanha da Igreja Perseguida', 'CampanhaIgrejaPerseguida exige agência verificada (até no rascunho), não aceita projetos e é o único tipo com CampaignPersona.'),
+    item('rf-13-8', 'RF 13.8', 'Página de Campanhas', 'Lista todas as campanhas publicadas, acessada pela seção "Campanhas" da Home.', [
+      item('rf-13-8-1', 'RF 13.8.1', 'Campanha em destaque', 'Administrador ou Avaliador marca uma; sem marcação, destaca a vigente com início mais recente.'),
+      item('rf-13-8-2', 'RF 13.8.2', 'Listagem e filtros', 'Cards paginados com filtro Todas, Default ou Igreja Perseguida.'),
+    ]),
   ]),
   item('rf-14', 'RF 14', 'Seção de Projetos de Impacto', 'Exploração de iniciativas que o usuário ainda não segue.', [
     item('rf-14-1', 'RF 14.1', 'Aba de projetos', 'Aba dedicada para missionários e apoiadores.'),
@@ -174,7 +186,7 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-14-2-6', 'RF 14.2.6', 'Título da campanha', 'Campanha relacionada exibida no card.'),
     ]),
     item('rf-14-3', 'RF 14.3', 'Interação com cards', 'Card leva ao perfil do missionário para seguir ou doar.'),
-    item('rf-14-4', 'RF 14.4', 'Conteúdo sugerido e algoritmo', 'Curadoria administrativa antecede recomendações paginadas aleatórias.'),
+    item('rf-14-4-curation', 'RF 14.4', 'Conteúdo sugerido e algoritmo', 'Projetos de campanhas Default publicadas vêm primeiro (sem contêiner da campanha); depois, recomendações paginadas aleatórias.'),
   ]),
   item('rf-15', 'RF 15', 'Configurações de Conta', 'Área privada para credenciais e dados eclesiásticos.', [
     item('rf-15-1', 'RF 15.1', 'Acesso às configurações', 'Restrito ao próprio usuário autenticado.'),
@@ -194,21 +206,22 @@ export const functionalRequirements: RequirementNode[] = [
   item('rf-17', 'RF 17', 'Administração do Sistema', 'Provisionamento de administradores e acesso controlado ao painel de gestão.', [
     item('rf-17-1', 'RF 17.1', 'Cadastro de administrador', 'Sem auto-cadastro público: contas com role "Administrador" vêm de provisionamento interno. Avaliador não é conta nova, e sim cargo atribuído a usuário existente (RF 18.6 e RF 20).'),
     item('rf-17-2', 'RF 17.2', 'Autenticação administrativa e acesso ao painel', 'Administrador entra por credenciais administrativas; avaliador entra pelo login padrão (RF 1.1) e acessa o painel por atalho na interface.'),
-    item('rf-17-3', 'RF 17.3', 'Privilégios', 'Avaliador exerce funções de administrador nas abas operacionais; atribuir/revogar o cargo e gerir contas de Administrador são prerrogativas exclusivas do Administrador (RF 18.6 e RF 20.6).'),
+    item('rf-17-3', 'RF 17.3', 'Privilégios', 'Avaliador exerce funções de administrador em todas as abas operacionais, sem permissões por área (inclusive Igreja Perseguida); atribuir/revogar o cargo e gerir contas de Administrador são prerrogativas exclusivas do Administrador (RF 18.6 e RF 20.6).'),
   ]),
-  item('rf-18', 'RF 18', 'Painel Administrativo', 'Aprovação, campanhas, denúncias e gestão de avaliadores em uma área dedicada.', [
+  item('rf-18', 'RF 18', 'Painel Administrativo', 'Aprovação, campanhas e personas, denúncias, avaliadores, organizações, conteúdos, Home, indicadores e histórico.', [
     item('rf-18-1', 'RF 18.1', 'Solicitações pendentes', 'Painel de Aprovação é a aba padrão ao entrar, com lista paginada de missionários pendentes.'),
     item('rf-18-2', 'RF 18.2', 'Interface de aprovação', 'Exibe dados básicos e ação Aprovar.'),
     item('rf-18-3', 'RF 18.3', 'Processamento da aprovação', 'Atualiza status e envia boas-vindas.', [
       item('rf-18-3-1', 'RF 18.3.1', 'Atualização de status', 'Torna o missionário ativo e apto a entrar.'),
       item('rf-18-3-2', 'RF 18.3.2', 'Notificação automática', 'Envia e-mail de aceitação.'),
     ]),
-    item('rf-18-4', 'RF 18.4', 'Gerenciamento de campanhas', 'Cria página e lista curada de projetos.', [
+    item('rf-18-4', 'RF 18.4', 'Gerenciamento de campanhas', 'Cria página, lista curada de projetos e campanhas da Igreja Perseguida com personas.', [
       item('rf-18-4-1', 'RF 18.4.1', 'Listagem de campanhas', 'Título, status, projetos e datas.'),
       item('rf-18-4-2', 'RF 18.4.2', 'Operações administrativas', 'Criar, editar, publicar, arquivar, excluir e duplicar.'),
       item('rf-18-4-3', 'RF 18.4.3', 'Associação de projetos', 'Pesquisa, associa e remove sem duplicar o mesmo projeto.'),
       item('rf-18-4-4', 'RF 18.4.4', 'Controle de publicação', 'Alterna Rascunho, Publicada e Arquivada.'),
       item('rf-18-4-5', 'RF 18.4.5', 'Ordenação de destaques', 'Remove item individual ou esvazia lista com confirmação.'),
+      item('rf-18-4-persecuted', 'RF 18.4.a', 'Igreja Perseguida e destaque no painel', 'Tipo, agência e personas na listagem; escolher tipo na criação; vincular só agências verificadas; marcar destaque; gerir personas; retirar do ar e expurgar; duplicar sem personas.'),
     ]),
     item('rf-18-5', 'RF 18.5', 'Denunciados e reativação', 'Lista contas suspensas, mostra dez denúncias e permite reativar.', [
       item('rf-18-5-1', 'RF 18.5.1', 'Aba de denunciados', 'Exibe identidade, contato e motivos das denúncias.'),
@@ -218,9 +231,15 @@ export const functionalRequirements: RequirementNode[] = [
       item('rf-18-6-1', 'RF 18.6.1', 'Aba de avaliadores', 'Listagem paginada com nome, nome de usuário, e-mail, tipo de conta base, data de atribuição e status do cargo.'),
       item('rf-18-6-2', 'RF 18.6.2', 'Atribuição e revogação do cargo', 'Pesquisa usuário por e-mail, nome ou nome de usuário e concede ou revoga a role; a revogação devolve a conta ao perfil original e preserva o histórico de ações.'),
     ]),
+    item('rf-18-7', 'RF 18.7', 'Gerenciamento de organizações', 'Pesquisa e edita agências e comunidades, verifica agências e altera a agência de missionários.'),
+    item('rf-18-8', 'RF 18.8', 'Gerenciamento de conteúdos', 'Lista, cria, agenda, publica, arquiva, destaca e classifica conteúdos como Igreja Perseguida.'),
+    item('rf-18-9', 'RF 18.9', 'Gerenciamento da página inicial', 'Cria, ativa, reordena e exclui seções da Home e escolhe os destaques, sem deploy.'),
+    item('rf-18-10', 'RF 18.10', 'Visão geral e indicadores', 'Usuários ativos, missionários, conteúdos, campanhas ativas e "Estou orando", com variação e sparkline de 30 dias.'),
+    item('rf-18-11', 'RF 18.11', 'Histórico de alterações', 'Registro somente leitura das ações administrativas, paginado e com filtros.'),
   ]),
   item('rf-19', 'RF 19', 'Histórico de Campanhas', 'Registro leve, auditável e consultável do ciclo das campanhas.', [
     item('rf-19-1', 'RF 19.1', 'Registro histórico', 'Campanha, datas, projetos associados e missionários relacionados.'),
+    item('rf-19-1-persecuted', 'RF 19.1.a', 'Histórico da Igreja Perseguida', 'Guarda tipo, agência e só o nome narrativo das personas, nunca identidade real; após expurgo, só nome e datas.'),
     item('rf-19-2', 'RF 19.2', 'Restrição de armazenamento', 'Histórico guarda apenas textos e datas, nunca arquivos binários.'),
     item('rf-19-3', 'RF 19.3', 'Consulta do histórico', 'Consulta por campanha respeitando o período informado.'),
   ]),
@@ -229,13 +248,58 @@ export const functionalRequirements: RequirementNode[] = [
     item('rf-20-2', 'RF 20.2', 'Vinculação à conta de usuário', 'Não é conta separada: usa a própria conta existente com seus dados (RF 2 ou RF 3) e credenciais habituais.'),
     item('rf-20-3', 'RF 20.3', 'Atribuição e revogação do cargo', 'Sem auto-cadastro público; conceder e revogar são exclusivos do Administrador na aba de Avaliadores (RF 18.6).'),
     item('rf-20-4', 'RF 20.4', 'Autenticação e acesso ao painel', 'Login pelo fluxo padrão da plataforma (RF 1.1); com a role ativa, o sistema exibe atalho direto para o Painel Administrativo.'),
-    item('rf-20-5', 'RF 20.5', 'Funções administrativas no painel', 'Exerce funções de administrador na aprovação de missionários, no gerenciamento de campanhas e em denúncias/reativação.', [
+    item('rf-20-5', 'RF 20.5', 'Funções administrativas no painel', 'Exerce funções de administrador na aprovação de missionários, em campanhas e personas, em denúncias/reativação e nas abas de conteúdos, Home, organizações, indicadores e histórico.', [
       item('rf-20-5-1', 'RF 20.5.1', 'Aprovação de missionários', 'Visualiza solicitações pendentes e aprova cadastros (RF 18.1, 18.2 e 18.3).'),
       item('rf-20-5-2', 'RF 20.5.2', 'Gerenciamento de campanhas', 'Cria, edita, publica, arquiva, exclui e duplica campanhas, associa projetos e ordena destaques (RF 18.4).'),
       item('rf-20-5-3', 'RF 20.5.3', 'Gerenciamento de denúncias e reativação', 'Consulta a aba de denunciados, avalia casos e reativa contas suspensas por acúmulo de denúncias (RF 18.5).'),
+      item('rf-20-5-4', 'RF 20.5.4', 'Conteúdos, Home, organizações, indicadores e histórico', 'Mesmas funções do Administrador nas abas RF 18.7 a 18.11, inclusive Igreja Perseguida.'),
     ]),
     item('rf-20-6', 'RF 20.6', 'Restrições do avaliador', 'Sem permissão para acessar a aba de Avaliadores (RF 18.6), atribuir ou revogar o cargo de outros usuários, nem criar/alterar contas de Administrador.'),
     item('rf-20-7', 'RF 20.7', 'Registro de autoria das ações', 'Armazena usuário responsável, data e hora de cada aprovação, reativação e operação de campanha; permanece inalterado e auditável mesmo após revogação do cargo (NF 4.5).'),
+    item('rf-20-7-extended', 'RF 20.7.a', 'Registro das novas ações', 'Também registra personas (inclusive retirada e expurgo), conteúdos, organizações e seções da Home, sem copiar histórias nem imagens.'),
+  ]),
+  item('rf-21', 'RF 21', 'Campanhas da Igreja Perseguida e Personas', 'Campanhas para cristãos perseguidos, sempre ligadas a uma agência parceira verificada, com personas que protegem identidades.', [
+    item('rf-21-1', 'RF 21.1', 'Definição', 'Tipo de campanha criado só por Administrador ou Avaliador; a segurança das pessoas está acima da visibilidade.'),
+    item('rf-21-2', 'RF 21.2', 'Vínculo obrigatório com agência', 'Exatamente uma Agência Parceira Verificada para salvar (até rascunho) e publicar; a agência envia as histórias fora da plataforma e não tem login.'),
+    item('rf-21-3', 'RF 21.3', 'Campos e restrições', 'Todos os campos do RF 13.1 com datas; redirecionamento para a doação da agência; "País ou Região" opcional em texto livre; sem projetos nem missionários.'),
+    item('rf-21-4', 'RF 21.4', 'Personas', 'Exclusivas deste tipo de campanha; zero ou mais por campanha; não são usuários nem perfis.', [
+      item('rf-21-4-1', 'RF 21.4.1', 'Regras gerais', 'Pertencem só à sua campanha e continuam no histórico quando ela é arquivada.'),
+      item('rf-21-4-2', 'RF 21.4.2', 'Campos da persona', 'Nome narrativo, história, imagem ilustrativa ou autorizada pela agência, País ou Região e tipo de representação (isFictional).'),
+      item('rf-21-4-3', 'RF 21.4.3', 'Proteção de identidade', 'A identidade real nunca é armazenada, em nenhum campo, log ou metadado.'),
+      item('rf-21-4-4', 'RF 21.4.4', 'Exibição da persona', 'Cards na página da campanha com rótulo "Identidade protegida" ou "Representação narrativa"; nome pesquisável.'),
+    ]),
+    item('rf-21-5', 'RF 21.5', 'Exibição da campanha', 'Pública como as demais: Área da Igreja Perseguida, Página de Campanhas, Home e página própria; fora da exploração de projetos.'),
+    item('rf-21-6', 'RF 21.6', 'Retirada emergencial e expurgo', 'Retira do ar na hora a campanha ou uma persona e apaga para sempre história e imagem, mantendo só nome narrativo e datas.'),
+  ]),
+  item('rf-22', 'RF 22', 'Conteúdos', 'Entidade central Content para todo conteúdo editorial, criada só por Administrador ou Avaliador.', [
+    item('rf-22-1', 'RF 22.1', 'Entidade central de conteúdo', 'Um único Content para todos os formatos, separado das Postagens dos missionários.'),
+    item('rf-22-2', 'RF 22.2', 'Tipos de conteúdo', 'ARTICLE, VIDEO e MATERIAL (só links externos), EVENT, TRAINING, LETTER, REPORT e PRAYER_REQUEST.'),
+    item('rf-22-3', 'RF 22.3', 'Visibilidade', 'Todo conteúdo publicado é público, inclusive para visitantes.'),
+    item('rf-22-4', 'RF 22.4', 'Ciclo de vida e destaque', 'Rascunho, Agendado, Publicado e Arquivado; marcação "em destaque".'),
+    item('rf-22-5', 'RF 22.5', 'Eventos e treinamentos externos', 'Divulgação com link externo; arquivamento automático depois da data de término.'),
+    item('rf-22-6', 'RF 22.6', 'Interações', 'Curtir, compartilhar e "Estou orando"; sem comentários.', [
+      item('rf-22-6-1', 'RF 22.6.1', 'Curtidas', 'Usuários autenticados curtem e descurtem; visitantes recebem o alerta de cadastro.'),
+      item('rf-22-6-2', 'RF 22.6.2', 'Compartilhamento', 'URL própria e botão de compartilhar para qualquer pessoa.'),
+      item('rf-22-6-3', 'RF 22.6.3', '"Estou orando"', 'Marcar e desmarcar em Pedidos de Oração; total público; quem ora nunca é exibido.'),
+    ]),
+    item('rf-22-7', 'RF 22.7', 'Área de Conteúdos', 'Listagem paginada dos conteúdos publicados com filtro por tipo.'),
+  ]),
+  item('rf-23', 'RF 23', 'Área da Igreja Perseguida', 'Área dedicada que reúne conteúdos classificados e campanhas da Igreja Perseguida.', [
+    item('rf-23-1', 'RF 23.1', 'Página dedicada', 'Conteúdos com a classificação e campanhas publicadas, com filtro por tipo.'),
+    item('rf-23-2', 'RF 23.2', 'Classificação de conteúdos', 'Flag isPersecutedChurch no Content, sem entidade separada.'),
+    item('rf-23-3', 'RF 23.3', 'Proteção de identidades nos conteúdos', 'Mesmas regras das personas: autoria anonimizada ou narrativa, local até país, imagens ilustrativas ou autorizadas.'),
+    item('rf-23-4', 'RF 23.4', 'Retirada emergencial e expurgo', 'Retira do ar e expurga conteúdos da Igreja Perseguida, mantendo só título, tipo e datas.'),
+  ]),
+  item('rf-24', 'RF 24', 'Página Inicial Administrável', 'Home montada por seções configuradas no painel, igual para visitantes e usuários autenticados.', [
+    item('rf-24-1', 'RF 24.1', 'Seções configuráveis', 'HomeSection com tipo, título, posição, ativo e configuração, sem depender de código.'),
+    item('rf-24-2', 'RF 24.2', 'Tipos de seção', 'Destaques, últimos artigos, vídeos, materiais, eventos, treinamentos, campanhas e últimas postagens.'),
+    item('rf-24-3', 'RF 24.3', 'Feed como seção', 'Usuário autenticado vê seu feed em "Últimas Postagens"; visitante vê as postagens públicas mais recentes.'),
+  ]),
+  item('rf-25', 'RF 25', 'Agências Missionárias e Organizações', 'Agências e comunidades de fé como registros, sem login, com status de verificação.', [
+    item('rf-25-1', 'RF 25.1', 'Organizações', 'Agências e comunidades de fé são registros sem conta nem acesso à plataforma.'),
+    item('rf-25-2', 'RF 25.2', 'Agência Parceira Verificada', 'Nasce "Não verificada"; Administrador ou Avaliador concede ou remove o status; só verificadas podem ir para campanhas.'),
+    item('rf-25-3', 'RF 25.3', 'Exibição', 'A página da campanha mostra nome e website da agência.'),
+    item('rf-25-4', 'RF 25.4', 'Associação de missionários', 'Administrador ou Avaliador pode alterar a agência de um missionário.'),
   ]),
 ];
 
@@ -245,12 +309,14 @@ export const nonFunctionalRequirements: RequirementNode[] = [
     item('rnf-1-2', 'NF 1.2', 'Conformidade com a LGPD', 'Direito ao esquecimento, exportação e tratamento de dados sensíveis.'),
     item('rnf-1-3', 'NF 1.3', 'Proteção contra força bruta', 'Rate limiting e bloqueio temporário em autenticação.'),
     item('rnf-1-4', 'NF 1.4', 'Comunicação segura', 'HTTPS com TLS 1.2 ou superior e certificados válidos.'),
+    item('rnf-1-5', 'NF 1.5', 'Proteção de identidades da Igreja Perseguida', 'Sem campos de identidade real, remoção de metadados EXIF/GPS, expurgo efetivo com invalidação de cache, retirada em até 1 minuto e logs sem conteúdo sensível.'),
   ]),
   item('rnf-2', 'NF.2', 'Desempenho', 'Carregamento eficiente e capacidade de crescimento.', [
     item('rnf-2-1', 'NF 2.1', 'Otimização de imagens', 'Compressão de até 5MB para menos de 200KB, sem perda perceptível.'),
     item('rnf-2-2', 'NF 2.2', 'Tempo de carregamento', 'Feed e exploração em menos de dois segundos nos primeiros dez itens.'),
     item('rnf-2-3', 'NF 2.3', 'Paginação e lazy loading', 'Máximo de 20 itens por requisição ou scroll infinito.'),
     item('rnf-2-4', 'NF 2.4', 'Caching de alto volume', 'Redis para comunidades, contadores e curadoria.'),
+    item('rnf-2-4-invalidation', 'NF 2.4.a', 'Cache da Home e invalidação', 'Cache das seções da Home invalidado a cada alteração; retirada do ar e expurgo invalidam o cache na hora.'),
     item('rnf-2-5', 'NF 2.5', 'Escalabilidade', 'Suporta picos de mil usuários sem degradação significativa.'),
   ]),
   item('rnf-3', 'NF.3', 'Usabilidade', 'Toda mudança de estado deve ser compreensível e imediata.', [
@@ -258,6 +324,7 @@ export const nonFunctionalRequirements: RequirementNode[] = [
   ]),
   item('rnf-4', 'NF.4', 'Manutenibilidade', 'Base modular, observável e documentada.', [
     item('rnf-4-1', 'NF 4.1', 'Arquitetura evolutiva', 'Clean Architecture ou microsserviços permitem novas features sem refatoração profunda.'),
+    item('rnf-4-1-domain', 'NF 4.1.a', 'Entidades e decisões de domínio', 'Content central, Igreja Perseguida como classificação e tipo de campanha, CampaignPersona, Organization, HomeSection e AuditLog; links externos para eventos, vídeos e materiais.'),
     item('rnf-4-2', 'NF 4.2', 'Documentação da API', 'Swagger ou OpenAPI facilita manutenção e futuro app móvel.'),
     item('rnf-4-3', 'NF 4.3', 'Monitoramento de erros', 'Sentry ou GlitchTip captura exceções de front e back-end.'),
     item('rnf-4-4', 'NF 4.4', 'Alertas de erro', 'Alerta em tempo real para falhas críticas, sobretudo doações.'),

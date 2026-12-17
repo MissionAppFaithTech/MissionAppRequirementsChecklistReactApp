@@ -345,7 +345,7 @@ function App() {
             <span className="eyebrow">Documentação do Progresso</span>
             <h1>Especificação de requisitos do <em>Mission App</em></h1>
             <p className="hero-lede">Uma plataforma para conscientizar igrejas sobre o trabalho missionário realizado ao redor do mundo através de campanhas recorrentes, conexões e projetos de impacto.</p>
-            <div className="hero-meta"><span>Última revisão: 07 nov 2026</span><a href="https://github.com/MissionAppFaithTech" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.figma.com/design/uMAwJPYKaEoN7ScjAmgZ6O/Mission-app" target="_blank" rel="noreferrer">Design no Figma ↗</a></div>
+            <div className="hero-meta"><span>Última revisão: 17 dez 2026</span><a href="https://github.com/MissionAppFaithTech" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.figma.com/design/uMAwJPYKaEoN7ScjAmgZ6O/Mission-app" target="_blank" rel="noreferrer">Design no Figma ↗</a></div>
             <div className="hero-site-link">
               <span>Site com todos os requisitos especificados e detalhados:</span>
               <br />
@@ -414,7 +414,7 @@ function App() {
           {query && !resultCount ? <div className="empty-state"><strong>Nenhum requisito encontrado.</strong>Tente outra palavra ou remova o filtro de busca.</div> : (
             <>
               <section aria-labelledby="functional-heading">
-                <div className="section-heading"><h2 id="functional-heading">Requisitos funcionais</h2><p>RF 01 — RF 20</p></div>
+                <div className="section-heading"><h2 id="functional-heading">Requisitos funcionais</h2><p>RF 01 — RF 25</p></div>
                 <div className="req-list">
                   {visibleFunctional.map((node) => (
                     <RequirementCard

@@ -32,7 +32,7 @@ State lives in `localStorage` and is mirrored to a shared Vercel KV store so the
 ## Architecture
 
 ### Requirement tree (`src/data/requirements.ts`)
-The entire requirement corpus is a hardcoded recursive `RequirementNode[]` (`id`, `code`, `title`, `description?`, `children?`), built with the local `item()` helper, split into `functionalRequirements` / `nonFunctionalRequirements` and concatenated into `allRequirements`. Node `id`s are the persistence keys — **renaming an id silently drops that item's saved state** (unknown ids are filtered out on load in `loadTimestampedChecklist`). Adding/removing nodes changes every progress denominator.
+The entire requirement corpus is a hardcoded recursive `RequirementNode[]` (`id`, `code`, `title`, `description?`, `children?`), built with the local `item()` helper, split into `functionalRequirements` / `nonFunctionalRequirements` and concatenated into `allRequirements`. Node `id`s are the persistence keys — **renaming an id silently drops that item's saved state** (unknown ids are filtered out on load in `loadTimestampedChecklist`). `src/data/requirements.ids.test.ts` freezes the existing ids: an id may only disappear if it is added to `RETIRED_IDS` (done on purpose when a requirement changes meaning, so stale checkmarks are dropped). `src/data/requirements.spec-sync.test.ts` lists the sub-item codes expected from the published spec. Adding/removing nodes changes every progress denominator.
 
 ### Checklist engine (`src/lib/checklist.ts`)
 All state logic is here, pure and tested; `App.tsx` only wires it to React. Key invariants:
@@ -60,10 +60,10 @@ All state logic is here, pure and tested; `App.tsx` only wires it to React. Key 
 Styling is **hand-written CSS with semantic class names in `src/index.css`** (single dense file, CSS custom properties for the palette), *not* Tailwind utilities in JSX. Tailwind and a full shadcn/ui library (`src/components/ui/*`, `components.json`) are installed but essentially unused by the app — only `error-boundary.tsx` and the unrouted `pages/not-found.tsx` touch them. Match the existing CSS-class approach when editing `App.tsx`; treat `components/ui/*` as vendored scaffolding. `wouter` is a dependency but there is no router.
 
 ### Tests
-Tests live next to the code (`src/lib/*.test.ts`, `src/data/requirements.test.ts`, `api/checklist.test.ts`) and run in the `node` environment (`vitest.config.ts`); `src/lib/test-utils.ts` has shared fixtures, a hand-rolled `localStorage` stub (`installLocalStorage`) and a seeded PRNG for the random-walk invariants. The Vercel handler is tested with `@vercel/kv` mocked. Search/filter logic lives in `src/lib/filter.ts` so it is testable too. There is no jsdom and no component testing (the UI wiring in `App.tsx` and the CSS are verified only by typecheck/build and by eye) — keep logic in `src/lib/` so it stays testable.
+Tests live next to the code (`src/lib/*.test.ts`, `src/data/requirements*.test.ts`, `api/checklist.test.ts`) and run in the `node` environment (`vitest.config.ts`); `src/lib/test-utils.ts` has shared fixtures, a hand-rolled `localStorage` stub (`installLocalStorage`) and a seeded PRNG for the random-walk invariants. The Vercel handler is tested with `@vercel/kv` mocked. Search/filter logic lives in `src/lib/filter.ts` so it is testable too. There is no jsdom and no component testing (the UI wiring in `App.tsx` and the CSS are verified only by typecheck/build and by eye) — keep logic in `src/lib/` so it stays testable.
 
 ## Gotchas
 
 - `vite.config.ts` copies a logo into `public/` from a hardcoded absolute path under another user's home directory (`/home/pedroamaro/.gemini/...`). It's guarded by `fs.existsSync`, so it's a no-op here — don't "fix" it by pointing it anywhere else without asking; `public/logo.png` and `public/favicon.png` are already committed.
 - `@/*` resolves to `src/*` in vite, vitest and tsconfig — all three must stay in sync.
-- Requirement counts quoted in UI copy (e.g. "RF 01 — RF 20", "NF 01 — NF 06") and the "Última revisão" date in the hero are hardcoded strings in `App.tsx`, not derived from the data.
+- Requirement counts quoted in UI copy (e.g. "RF 01 — RF 25", "NF 01 — NF 06"; asserted against the data by `src/data/requirements.test.ts`) and the "Última revisão" date in the hero are hardcoded strings in `App.tsx`, not derived from the data.
